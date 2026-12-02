@@ -41,7 +41,10 @@ jobs:
     name: Build Linux packages
     needs: skip-check
     if: needs.skip-check.outputs.is-upstream == 'true'
-    runs-on: ubuntu-latest
+    # Explicit images (what *-latest mapped to when v1.6.4 was built) so a
+    # runner-image rollover can't silently change the build.
+    runs-on: ubuntu-24.04
+    environment: CI
     permissions:
       contents: write
     steps:
@@ -91,7 +94,8 @@ jobs:
     name: Build macOS packages
     needs: skip-check
     if: needs.skip-check.outputs.is-upstream == 'true'
-    runs-on: macos-latest
+    environment: CI
+    runs-on: macos-26
     env:
       GH_TOKEN: ${{ secrets.CI_TOKEN || secrets.GITHUB_TOKEN }}
       APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
@@ -157,7 +161,8 @@ jobs:
     name: Build Windows packages
     needs: skip-check
     if: needs.skip-check.outputs.is-upstream == 'true'
-    runs-on: windows-latest
+    environment: CI
+    runs-on: windows-2025
     permissions:
       contents: write
     steps:
